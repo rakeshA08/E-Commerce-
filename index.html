@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uzhavan Chekku — Wood-Pressed Groundnut Oil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" stroke="#2B1B12" stroke-width="1.4"/>
+        <circle cx="20" cy="20" r="3" fill="#C17817"/>
+        <path d="M20 8 L20 15 M20 25 L20 32 M8 20 L15 20 M25 20 L32 20" stroke="#2B1B12" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-name">Uzhavan <span>Chekku</span></span>
+    </div>
+    <nav class="navlinks">
+      <a href="#specs">The oil</a>
+      <a href="#process">Pressing</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="openCart()">Cart <span class="cart-count" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Coimbatore · single-estate groundnut</div>
+      <h1>Cold-churned<br>the way a <em>chekku</em><br>has always turned it.</h1>
+      <p class="hero-sub">No heat, no solvent, no refining. Just Tamil Nadu groundnut and a wooden mortar rotating at under 10 RPM — pressed to order, bottled within 48 hours.</p>
+
+      <div class="market-toggle">
+        <button class="active" id="btnRetail" onclick="setMarket('retail')">Retail (India)</button>
+        <button id="btnExport" onclick="setMarket('export')">Export / bulk</button>
+      </div>
+
+      <div id="retailView">
+        <div class="price-row">
+          <span class="price-now mono" id="priceNow">₹649</span>
+          <span class="price-mrp mono" id="priceMrp">₹840</span>
+          <span class="price-off" id="priceOff">23% off</span>
+        </div>
+        <p class="price-note">MRP is the printed buying price at retail counters. <b>₹649</b> is what you actually pay ordering direct from the press — no distributor markup.</p>
+
+        <div class="qty-row">
+          <div>
+            <div class="size-label" style="margin-bottom:6px;">Bottle size</div>
+            <select id="sizeSelect" onchange="updatePrice()" style="padding:10px 12px;border:1px solid rgba(43,27,18,0.25);border-radius:2px;background:var(--parchment);font-family:'Work Sans',sans-serif;font-size:13.5px;">
+              <option value="1">1 L — ₹649</option>
+              <option value="0.5">500 ml — ₹355</option>
+              <option value="5">5 L jar — ₹2,950</option>
+            </select>
+          </div>
+          <div>
+            <div class="size-label" style="margin-bottom:6px;">Quantity</div>
+            <div class="qty-control">
+              <button onclick="changeQty(-1)">−</button>
+              <span class="qty-val" id="qtyVal">1</span>
+              <button onclick="changeQty(1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="buy-row">
+          <button class="btn-primary" onclick="addToCart()">Add to cart — <span id="totalPrice" class="mono">₹649</span></button>
+          <button class="btn-secondary" onclick="buyNow()">Buy now</button>
+        </div>
+
+        <div class="trust-row">
+          <span><span class="dot"></span>Pressed to order</span>
+          <span><span class="dot"></span>FSSAI lic. 22425xxxxxxxx</span>
+          <span><span class="dot"></span>Cash on delivery</span>
+        </div>
+      </div>
+
+      <div class="export-panel" id="exportPanel">
+        <h3>FOB Tuticorin — per case (12 × 1L)</h3>
+        <div class="export-tier"><span class="qty">1–5 cases</span><span class="fob">$68.00 / case</span></div>
+        <div class="export-tier"><span class="qty">6–20 cases</span><span class="fob">$61.50 / case</span></div>
+        <div class="export-tier"><span class="qty">21–100 cases (1 pallet+)</span><span class="fob">$54.00 / case</span></div>
+        <div class="export-tier"><span class="qty">100+ cases (container, MOQ 1×20ft)</span><span class="fob">Quote on request</span></div>
+        <div class="export-foot">HS code 1508.10 · private label and custom bottling available above 50 cases · payment via LC or 50% advance · lead time 3–4 weeks ex-works.</div>
+      </div>
+      <div class="buy-row" id="exportBuyRow" style="display:none;">
+        <button class="btn-primary" onclick="openExportForm()">Request export quote</button>
+        <button class="btn-secondary" onclick="downloadSpecSheet()">Download spec sheet</button>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="chekku-frame">
+        <svg viewBox="0 0 420 420" width="100%" height="100%">
+          <circle cx="210" cy="210" r="200" fill="none" stroke="#2B1B12" stroke-width="1" opacity="0.15"/>
+          <circle cx="210" cy="210" r="150" fill="none" stroke="#2B1B12" stroke-width="1" opacity="0.15"/>
+          <g id="wheelSpin" style="transform-origin:210px 210px;">
+            <circle cx="210" cy="210" r="105" fill="#C17817" opacity="0.12"/>
+            <circle cx="210" cy="210" r="105" fill="none" stroke="#C17817" stroke-width="2"/>
+            <g stroke="#4A311F" stroke-width="2.4" stroke-linecap="round">
+              <line x1="210" y1="105" x2="210" y2="130"/>
+              <line x1="315" y1="210" x2="290" y2="210"/>
+              <line x1="210" y1="315" x2="210" y2="290"/>
+              <line x1="105" y1="210" x2="130" y2="210"/>
+              <line x1="284" y1="136" x2="266" y2="154"/>
+              <line x1="284" y1="284" x2="266" y2="266"/>
+              <line x1="136" y1="284" x2="154" y2="266"/>
+              <line x1="136" y1="136" x2="154" y2="154"/>
+            </g>
+          </g>
+          <circle cx="210" cy="210" r="46" fill="#2B1B12"/>
+          <circle cx="210" cy="210" r="46" fill="none" stroke="#E0A64B" stroke-width="1.5"/>
+          <text x="210" y="205" text-anchor="middle" fill="#F7F1E4" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">MARA</text>
+          <text x="210" y="220" text-anchor="middle" fill="#F7F1E4" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">CHEKKU</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="process-head">
+      <div class="eyebrow">How every batch is made</div>
+      <h2>Four stages, one continuous morning.</h2>
+    </div>
+    <div class="process-grid">
+      <div class="step"><div class="step-num">01</div><h3>Sourcing</h3><p>Bold-variety groundnut sourced directly from Erode-belt farms within 72 hours of harvest, sun-dried on the farmer's own yard.</p></div>
+      <div class="step"><div class="step-num">02</div><h3>Wood pressing</h3><p>Fed into the marachekku — a wooden mortar and pestle turning under 10 RPM, keeping the churn temperature below 40°C.</p></div>
+      <div class="step"><div class="step-num">03</div><h3>Settling</h3><p>Oil rests for 24 hours in steel drums so natural sediment settles, then is gravity-filtered through muslin — no centrifuge.</p></div>
+      <div class="step"><div class="step-num">04</div><h3>Bottling</h3><p>Hand-filled into UV-tinted glass within 48 hours of pressing and batch-coded the same day it leaves the press.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="specs" id="specs">
+  <div class="wrap specs-grid">
+    <div>
+      <div class="eyebrow">What's actually in the bottle</div>
+      <h2>One ingredient. No shortcuts.</h2>
+      <p>No refining, bleaching, or deodorising — the steps that strip flavour out of most shelf oils. What you get is closer to what came out of the chekku that morning.</p>
+      <div class="batch-card">
+        <span class="mono">Current batch</span>
+        <span class="batch-id">UC-0731-A · pressed 29 Jul 2026</span>
+      </div>
+    </div>
+    <table class="spec-table">
+      <tr><td>Extraction method</td><td>Wood cold-press, &lt;40°C</td></tr>
+      <tr><td>Smoke point</td><td>~160°C</td></tr>
+      <tr><td>Free fatty acid</td><td>&lt; 0.5%</td></tr>
+      <tr><td>Shelf life</td><td>9 months from pressing</td></tr>
+      <tr><td>Packaging</td><td>UV-tinted glass, tamper seal</td></tr>
+      <tr><td>Certification</td><td>FSSAI, in conversion to organic</td></tr>
+      <tr><td>Allergen note</td><td>Contains groundnut</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="reviews-head">
+      <h2>From kitchens that switched</h2>
+      <div class="rating-summary">
+        <div class="rating-num mono">4.7</div>
+        <div class="rating-sub">based on 812 orders</div>
+      </div>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>Tastes like the oil my grandmother used to get milled in Pollachi. The aroma alone tells you it wasn't heat-pressed.</p>
+        <div class="review-author">Meenakshi S.</div><div class="review-loc">Coimbatore</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p>Ordered the 5L jar for the restaurant. Smoke point is exactly where they said — no smoking during tadka.</p>
+        <div class="review-author">Arun K.</div><div class="review-loc">Chennai</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p>Slightly thicker than refined oil, took a batch to adjust quantities. Flavour is unmatched though.</p>
+        <div class="review-author">Priya R.</div><div class="review-loc">Bengaluru</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="pricing">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Uzhavan Chekku</div>
+        <p style="max-width:280px;color:rgba(247,241,228,0.5);">Wood-pressed groundnut oil, pressed to order in Coimbatore, Tamil Nadu.</p>
+        <form class="newsletter" onsubmit="return subscribeNewsletter(event)">
+          <input type="text" id="newsletterEmail" placeholder="you@email.com">
+          <button type="submit">Notify me</button>
+        </form>
+        <div class="newsletter-msg" id="newsletterMsg">Restock alerts and harvest updates — no spam.</div>
+      </div>
+      <div class="foot-col">
+        <h4>Shop</h4>
+        <a href="#specs">1L bottle — ₹649</a>
+        <a href="#specs">500ml bottle — ₹355</a>
+        <a href="#specs">5L jar — ₹2,950</a>
+        <a href="#pricing">Export pricing</a>
+      </div>
+      <div class="foot-col">
+        <h4>Support</h4>
+        <a href="#">Track order</a><a href="#">Returns</a><a href="#">Shipping</a><a href="#">Contact</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="#process">Our process</a><a href="#">Farm partners</a><a href="#">FSSAI certificate</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Uzhavan Chekku Oils. Coimbatore, Tamil Nadu.</span>
+      <span>Prices inclusive of GST · export prices FOB Tuticorin</span>
+    </div>
+  </div>
+</footer>
+
+<div id="overlay" onclick="closeCart()"></div>
+
+<div id="cartDrawer">
+  <div class="cart-head">
+    <h3>Your cart</h3>
+    <button class="cart-close" onclick="closeCart()" aria-label="Close cart">&times;</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">Your cart is empty. Add a bottle to get started.</div>
+  </div>
+  <div class="cart-foot">
+    <div class="cart-subtotal-row"><span>Subtotal</span><span class="mono" id="cartSubtotal">₹0</span></div>
+    <button class="btn-primary" style="width:100%;" onclick="openCheckout()" id="cartCheckoutBtn" disabled>Proceed to checkout</button>
+  </div>
+</div>
+
+<div id="checkoutOverlay">
+  <div class="modal">
+    <div id="checkoutForm">
+      <h3>Delivery details</h3>
+      <p class="sub">We'll pack and ship within 24 hours of pressing.</p>
+      <div class="field"><label for="fName">Full name</label><input type="text" id="fName" placeholder="Your name"><div class="field-error" id="errName">Enter your full name.</div></div>
+      <div class="field-row">
+        <div class="field"><label for="fPhone">Phone number</label><input type="text" id="fPhone" placeholder="10-digit mobile number"><div class="field-error" id="errPhone">Enter a valid 10-digit number.</div></div>
+        <div class="field"><label for="fPincode">Pincode</label><input type="text" id="fPincode" placeholder="6-digit pincode"><div class="field-error" id="errPincode">Enter a valid 6-digit pincode.</div></div>
+      </div>
+      <div class="field"><label for="fAddress">Delivery address</label><input type="text" id="fAddress" placeholder="House no, street, city"><div class="field-error" id="errAddress">Enter your delivery address.</div></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" style="flex:1;" onclick="closeCheckout()">Cancel</button>
+        <button class="btn-primary" style="flex:1;" onclick="submitOrder()">Place order — <span id="checkoutTotal" class="mono">₹0</span></button>
+      </div>
+    </div>
+    <div class="confirm-view" id="confirmView" style="display:none;">
+      <div class="check">✓</div>
+      <h3>Order placed</h3>
+      <p class="sub">A confirmation has been sent for your order.</p>
+      <div class="order-id" id="orderId">UC-000000</div>
+      <button class="btn-primary" style="width:100%;margin-top:14px;" onclick="closeCheckout()">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="exportOverlay">
+  <div class="modal">
+    <div id="exportForm">
+      <h3>Request export quote</h3>
+      <p class="sub">Trade desk responds within one working day.</p>
+      <div class="field"><label for="eCompany">Company name</label><input type="text" id="eCompany" placeholder="Your company"><div class="field-error" id="errCompany">Enter your company name.</div></div>
+      <div class="field-row">
+        <div class="field"><label for="eEmail">Business email</label><input type="text" id="eEmail" placeholder="name@company.com"><div class="field-error" id="errEmail">Enter a valid email address.</div></div>
+        <div class="field"><label for="eCountry">Destination country</label><input type="text" id="eCountry" placeholder="e.g. UAE"><div class="field-error" id="errCountry">Enter a destination country.</div></div>
+      </div>
+      <div class="field"><label for="eCases">Cases per order (12 × 1L)</label><input type="text" id="eCases" placeholder="e.g. 40"><div class="field-error" id="errCases">Enter the number of cases.</div></div>
+      <div class="modal-actions">
+        <button class="btn-secondary" style="flex:1;" onclick="closeExportForm()">Cancel</button>
+        <button class="btn-primary" style="flex:1;" onclick="submitExportEnquiry()">Send enquiry</button>
+      </div>
+    </div>
+    <div class="confirm-view" id="exportConfirmView" style="display:none;">
+      <div class="check">✓</div>
+      <h3>Enquiry sent</h3>
+      <p class="sub">Reference number for follow-up:</p>
+      <div class="order-id" id="enquiryId">UC-EX-000000</div>
+      <button class="btn-primary" style="width:100%;margin-top:14px;" onclick="closeExportForm()">Done</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
